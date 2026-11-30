@@ -36,7 +36,7 @@ export function SolutionDetailView({ s, d }: { s: Solution; d: SolutionDetail })
     <>
       {/* HERO */}
       <section className="relative h-[88svh] min-h-[620px] overflow-hidden bg-navy-deep text-white">
-        <Image src={s.image} alt={s.imageAlt} fill priority sizes="100vw" className="object-cover" />
+        <Image src={s.image} alt={s.imageAlt} fill priority sizes="max(100vw, 157vh, 1100px)" className="object-cover" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(13,23,51,0.9)_0%,rgba(13,23,51,0.55)_50%,rgba(13,23,51,0.15)_100%)]" />
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-navy-deep to-transparent" />
         <div className="container-x relative z-10 flex h-full flex-col justify-end pb-12 md:pb-16">
@@ -215,7 +215,7 @@ export function SolutionDetailView({ s, d }: { s: Solution; d: SolutionDetail })
               src={d.checklist.image.src}
               alt={d.checklist.image.alt}
               label={d.checklist.image.label}
-              sizes="(min-width:1024px) 50vw, 100vw"
+              sizes="(min-width:1280px) max(50vw, 1100px), (min-width:1024px) 1300px, 100vw"
               className="aspect-[4/3] lg:aspect-auto lg:min-h-full"
             />
             <div className="p-8 md:p-12 lg:p-14">

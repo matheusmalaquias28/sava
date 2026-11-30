@@ -46,7 +46,7 @@ export function WhyBento() {
         <div className="mt-14 grid gap-4 lg:grid-cols-3 lg:grid-rows-[minmax(300px,auto)_minmax(300px,auto)]">
           {/* 01 imagem alta */}
           <div data-reveal className="relative min-h-[420px] overflow-hidden rounded-2xl lg:row-span-2">
-            <Image src="/images/hero-1.webp" alt="Especialista da Savá em reunião com empresário" fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover object-[65%_center]" />
+            <Image src="/images/hero-1.webp" alt="Especialista da Savá em reunião com empresário" fill sizes="(min-width:1024px) 1150px, max(100vw, 760px)" className="object-cover object-[65%_center]" />
             <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/10 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-7 text-white">
               <Tag n="01" light>Concierge</Tag>

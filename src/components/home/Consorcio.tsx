@@ -16,7 +16,7 @@ export function Consorcio() {
       <div className="container-x">
         <div className="grid gap-4 lg:grid-cols-2">
           <div data-reveal className="relative min-h-[420px] overflow-hidden rounded-2xl">
-            <Image src="/images/consorcio.webp" alt="Edifícios na orla de Vitória" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+            <Image src="/images/consorcio.webp" alt="Edifícios na orla de Vitória" fill sizes="(min-width:1280px) 1150px, (min-width:1024px) 1500px, max(100vw, 760px)" className="object-cover" />
           </div>
           <div data-reveal data-delay="0.08" className="flex flex-col justify-center rounded-2xl bg-white p-8 ring-1 ring-stone/70 md:p-12">
             <Label>Consórcio e alavancagem patrimonial</Label>

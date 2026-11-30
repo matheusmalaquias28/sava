@@ -13,7 +13,7 @@ export function CtaBanner({
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-navy-deep text-white">
-      <Image src="/images/escritorio.webp" alt="" fill sizes="100vw" className="-z-20 object-cover" />
+      <Image src="/images/escritorio.webp" alt="" fill sizes="max(100vw, 1150px)" className="-z-20 object-cover" />
       <div className="absolute inset-0 -z-10 bg-navy-deep/70" />
       <div className="container-x flex min-h-[520px] flex-col items-center justify-center py-24 text-center">
         <div data-reveal>

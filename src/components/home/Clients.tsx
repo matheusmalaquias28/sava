@@ -70,7 +70,7 @@ export function Clients() {
           </ul>
 
           <div className="relative min-h-[380px] border-t border-stone lg:border-l lg:border-t-0">
-            <Image src="/images/consultoria.webp" alt="Consultora da Savá apresentando propostas a um empresário" fill sizes="(min-width:1024px) 26vw, 100vw" className="object-cover" />
+            <Image src="/images/consultoria.webp" alt="Consultora da Savá apresentando propostas a um empresário" fill sizes="(min-width:1024px) 800px, max(100vw, 700px)" className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/20 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 text-white">
               <p className="font-head text-[1.35rem] leading-snug">“Brigamos pelo preço sem abrir mão da qualidade.”</p>

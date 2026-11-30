@@ -17,7 +17,9 @@ export function SolutionCard({ solution: s }: { solution: Solution }) {
         src={s.image}
         alt={s.imageAlt}
         fill
-        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+        // O card é alto e a foto é paisagem: com object-cover ela aparece com
+        // ~altura × 1,77 de largura (≈ 960px num card de 540px), não com a largura do card.
+        sizes="(min-width: 640px) 1000px, 900px"
         className="-z-20 object-cover transition-transform duration-[900ms] ease-[var(--ease-out-quint)] group-hover:scale-[1.04]"
       />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(13,23,51,0)_15%,rgba(13,23,51,0.66)_45%,rgba(13,23,51,1)_100%)]" />

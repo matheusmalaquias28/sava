@@ -63,7 +63,7 @@ export function Method({ image = "/images/hero-3.webp", id = "metodo" }: { image
             })}
           </ul>
           <div data-reveal data-delay="0.1" className="relative min-h-[380px] overflow-hidden rounded-2xl">
-            <Image src={image} alt="Equipe em reunião de planejamento" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+            <Image src={image} alt="Equipe em reunião de planejamento" fill sizes="(min-width:1024px) max(50vw, 760px), max(100vw, 700px)" className="object-cover" />
           </div>
         </div>
       </div>

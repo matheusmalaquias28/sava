@@ -12,7 +12,9 @@ export function Hero() {
         alt="Vista aérea de Vitória, Espírito Santo, com a Terceira Ponte e a baía ao entardecer"
         fill
         priority
-        sizes="100vw"
+        // Tela cheia com object-cover: em telas mais altas que 16:9 (e no celular)
+        // a foto aparece com ~altura × 1,8 de largura.
+        sizes="max(100vw, 180vh, 1220px)"
         className="object-cover object-center"
       />
       {/* Véu uniforme + vinheta central para leitura do texto centralizado */}

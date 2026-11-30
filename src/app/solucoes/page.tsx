@@ -38,7 +38,7 @@ export default function SolutionsIndex() {
         ]}
       />
       <section className="relative h-[72svh] min-h-[520px] overflow-hidden bg-navy-deep text-white">
-        <Image src="/images/hero-3.webp" alt="Reunião de diretoria analisando relatório" fill priority sizes="100vw" className="object-cover" />
+        <Image src="/images/hero-3.webp" alt="Reunião de diretoria analisando relatório" fill priority sizes="max(100vw, 128vh, 920px)" className="object-cover" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(13,23,51,0.85)_0%,rgba(13,23,51,0.4)_55%,rgba(13,23,51,0.1)_100%)]" />
         <div className="container-x relative z-10 flex h-full flex-col justify-end pb-12 md:pb-16">
           <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto]">

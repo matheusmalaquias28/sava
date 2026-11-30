@@ -70,7 +70,7 @@ export function Sectors() {
               src={x.image}
               alt=""
               fill
-              sizes="100vw"
+              sizes="max(100vw, 1100px)"
               className={`object-cover transition-opacity duration-700 ${k === i ? "opacity-100" : "opacity-0"}`}
             />
           ))}

@@ -20,7 +20,7 @@ export default function ContatoPage() {
         ]}
       />
       <section className="relative h-[64svh] min-h-[480px] overflow-hidden bg-navy-deep text-white">
-        <Image src="/images/escritorio.webp" alt="Escritório executivo com vista para a cidade" fill priority sizes="100vw" className="object-cover" />
+        <Image src="/images/escritorio.webp" alt="Escritório executivo com vista para a cidade" fill priority sizes="max(100vw, 114vh, 850px)" className="object-cover" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(13,23,51,0.88)_0%,rgba(13,23,51,0.45)_60%,rgba(13,23,51,0.2)_100%)]" />
         <div className="container-x relative z-10 flex h-full flex-col justify-end pb-12 md:pb-16">
           <p data-reveal className="text-sm text-white/75">Contato</p>
