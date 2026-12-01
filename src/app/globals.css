@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* O group-hover do Tailwind v4 só vale em aparelhos com (hover: hover). Notebooks
+   com tela touch costumam não declarar isso, e o hover dos cards não disparava.
+   Estas variantes reagem ao mouse em qualquer aparelho. */
+@custom-variant card-hover (&:is(:where(.group):hover *));
+@custom-variant logo-hover (&:is(:where(.group\/logo):hover *));
+
 @theme {
   /* Neutros quentes (base clara, editorial) */
   --color-paper: #f4f2ee;
@@ -160,4 +166,26 @@ body {
 font[style] {
   background: none !important;
   box-shadow: none !important;
+}
+
+/* ── Seção "Por que a Savá": animações dos cards (rodam quando entram na tela) ── */
+.why-draw { stroke-dasharray: 100; stroke-dashoffset: 100; }
+.why-draw.why-run { animation: why-draw 1.4s 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes why-draw { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .why-draw.why-run { animation: none; }
+  .why-draw { stroke-dashoffset: 0; }
+}
+
+/* ── Órbita das seguradoras (seção "Não somos um mero cotador") ── */
+@keyframes orbit-spin { to { rotate: 360deg; } }
+.orbit-cw { animation: orbit-spin 60s linear infinite; }
+.orbit-ccw { animation: orbit-spin 45s linear infinite reverse; }
+/* As logos giram ao contrário do anel para ficarem sempre em pé */
+.orbit-cw .orbit-item { animation: orbit-spin 60s linear infinite reverse; }
+.orbit-ccw .orbit-item { animation: orbit-spin 45s linear infinite; }
+.group:hover :is(.orbit-cw, .orbit-ccw, .orbit-item) { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .orbit-cw, .orbit-ccw, .orbit-item { animation: none !important; }
 }

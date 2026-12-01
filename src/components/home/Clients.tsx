@@ -1,8 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 import { clients, type Client } from "@/lib/clients";
 import { Label } from "../Button";
-import { ArrowUpRight } from "../Icons";
 
 export function ClientMark({
   client,
@@ -16,7 +14,8 @@ export function ClientMark({
   if (client.logo) {
     // Versão monocromática: mantém a grade uniforme mesmo com logos de cores e fundos diferentes
     return (
-      <span className={`relative block h-11 w-[140px] ${className}`} style={client.logoScale ? { transform: `scale(${client.logoScale})` } : undefined}>
+      // scale (propriedade própria no Tailwind v4) não briga com o transform inline do logoScale
+      <span className={`relative block h-11 w-[140px] transition-[scale] duration-500 ease-[var(--ease-out-quint)] logo-hover:scale-115 ${className}`} style={client.logoScale ? { transform: `scale(${client.logoScale})` } : undefined}>
         <Image
           src={client.logo}
           alt={client.name}
@@ -24,7 +23,7 @@ export function ClientMark({
           unoptimized
           sizes="140px"
           className={`object-contain transition-opacity duration-300 ${
-            tone === "light" ? "opacity-90 [filter:brightness(0)_invert(1)]" : "opacity-80 [filter:brightness(0)] group-hover/logo:opacity-100"
+            tone === "light" ? "opacity-90 [filter:brightness(0)_invert(1)]" : "opacity-80 [filter:brightness(0)] logo-hover:opacity-100"
           }`}
         />
       </span>
@@ -35,26 +34,14 @@ export function ClientMark({
 
 export function Clients() {
   return (
-    <section id="clientes" className="scroll-mt-24 pb-24 md:pb-32">
+    <section id="clientes" className="scroll-mt-24 pb-16 md:pb-24">
       <div className="container-x">
-        <div className="grid overflow-hidden rounded-2xl border border-stone bg-white lg:grid-cols-[1fr_2.2fr_1.15fr]">
-          <div data-reveal className="flex flex-col justify-between gap-10 border-b border-stone p-8 lg:border-b-0 lg:border-r">
-            <div>
-              <Label>Clientes</Label>
-              <h2 className="mt-5 text-[1.7rem] leading-[1.15]">Empresas que movem o Espírito Santo confiam na Savá.</h2>
-            </div>
-            <div className="divide-y divide-stone border-t border-stone text-sm">
-              <Link href="/solucoes" className="group flex items-center justify-between py-3.5 text-ink/80 hover:text-ink">
-                Conhecer as soluções
-                <ArrowUpRight className="size-4 transition-transform group-hover:rotate-45" />
-              </Link>
-              <Link href="/contato" className="group flex items-center justify-between py-3.5 text-ink/80 hover:text-ink">
-                Seja um cliente
-                <ArrowUpRight className="size-4 transition-transform group-hover:rotate-45" />
-              </Link>
-            </div>
-          </div>
+        <div data-reveal className="flex flex-col items-center text-center">
+          <Label>Clientes</Label>
+          <h2 className="mt-5 max-w-2xl text-[1.9rem] leading-[1.15] md:text-[2.4rem]">Empresas que movem o Espírito Santo confiam na Savá.</h2>
+        </div>
 
+        <div data-reveal data-delay="0.08" className="mx-auto mt-12 max-w-5xl overflow-hidden rounded-2xl border border-stone bg-white">
           <ul className="grid grid-cols-2 gap-px bg-stone sm:grid-cols-3">
             {clients.map((c, i) => (
               <li
@@ -68,15 +55,6 @@ export function Clients() {
               </li>
             ))}
           </ul>
-
-          <div className="relative min-h-[380px] border-t border-stone lg:border-l lg:border-t-0">
-            <Image src="/images/consultoria.webp" alt="Consultora da Savá apresentando propostas a um empresário" fill sizes="(min-width:1024px) 800px, max(100vw, 700px)" className="object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/20 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-              <p className="font-head text-[1.35rem] leading-snug">“Brigamos pelo preço sem abrir mão da qualidade.”</p>
-              <p className="mt-3 text-xs text-white/65">Compromisso Savá com cada cliente</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>

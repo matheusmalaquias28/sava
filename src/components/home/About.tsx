@@ -11,7 +11,7 @@ const leaders = [
 
 export function About() {
   return (
-    <section id="sobre" className="scroll-mt-24 py-24 md:py-32">
+    <section id="sobre" className="scroll-mt-24 py-16 md:py-24">
       <div className="container-x">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div data-reveal className="relative aspect-[4/3] overflow-hidden rounded-2xl">

@@ -1,15 +1,8 @@
 import Image from "next/image";
 import { Label } from "../Button";
-
-const stats = [
-  { value: "20+", label: "Anos de experiência dos sócios no mercado de seguros" },
-  { value: "Todas", label: "As seguradoras do mercado em uma única cotação" },
-  { value: "11", label: "Frentes de solução com um só ponto de contato" },
-];
-
 export function Intro() {
   return (
-    <section className="relative overflow-hidden py-24 md:py-32">
+    <section className="relative overflow-hidden py-16 md:py-24">
       {/* Cavalos de xadrez em cobre nas laterais (desktop) */}
       {[
         { src: "/images/cavalo-cobre.webp", side: "left-[3%] 2xl:left-[7%]", tilt: "hover:-rotate-6", delay: "0s" },
@@ -28,18 +21,13 @@ export function Intro() {
           <div data-reveal>
             <Label>Family office corporativo</Label>
           </div>
-          <h2 data-reveal data-delay="0.05" className="mt-6 text-[1.9rem] leading-[1.22] md:text-[2.7rem]">
-            Não somos um mero cotador. Somos o parceiro que organiza toda a parte de seguros e
-            benefícios da sua empresa, com mais qualidade de atendimento e redução real de custos.
+          <h2 data-reveal data-delay="0.05" className="mt-6 text-[2.5rem] leading-[1.05] tracking-[-0.03em] md:text-[4rem]">
+            Não somos um mero cotador.
           </h2>
-        </div>
-        <div className="mt-16 grid gap-4 md:grid-cols-3">
-          {stats.map((s, i) => (
-            <div key={s.value} data-reveal data-delay={i * 0.08} className="border-t-2 border-copper bg-sand/70 px-8 py-10 text-center">
-              <p className="font-head text-5xl tracking-[-0.04em] text-copper">{s.value}</p>
-              <p className="mx-auto mt-3 max-w-[16rem] text-sm leading-relaxed text-muted">{s.label}</p>
-            </div>
-          ))}
+          <p data-reveal data-delay="0.1" className="mx-auto mt-6 max-w-2xl text-[1.05rem] font-normal leading-relaxed text-muted md:text-[1.25rem]">
+            Somos o parceiro que organiza toda a parte de seguros e benefícios da sua empresa, com mais
+            qualidade de atendimento e redução real de custos.
+          </p>
         </div>
       </div>
     </section>

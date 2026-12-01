@@ -12,7 +12,7 @@ const uses = [
 
 export function Consorcio() {
   return (
-    <section className="bg-sand/50 py-24 md:py-32">
+    <section className="bg-sand/50 py-16 md:py-24">
       <div className="container-x">
         <div className="grid gap-4 lg:grid-cols-2">
           <div data-reveal className="relative min-h-[420px] overflow-hidden rounded-2xl">

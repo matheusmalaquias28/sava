@@ -1,52 +1,55 @@
 import Image from "next/image";
 import Link from "next/link";
-import { categories, type Solution } from "@/lib/solutions";
-import { ArrowUpRight, SolutionIcon } from "../Icons";
+import type { Solution } from "@/lib/solutions";
 
 /**
- * Card de solução: imagem ocupando todo o card, degradê na base e
- * informações alinhadas à esquerda, sempre visíveis (sem depender de hover).
+ * Card de solução: foto limpa (sem degradê) e um painel sólido na base com
+ * título, resumo e botão. No hover o painel sobe e mostra os destaques.
+ * O painel fica por cima da foto, então o card não muda de altura no hover.
  */
 export function SolutionCard({ solution: s }: { solution: Solution }) {
   return (
     <Link
       href={`/solucoes/${s.slug}`}
-      className="group relative isolate flex h-full min-h-[480px] flex-col justify-end overflow-hidden rounded-2xl bg-navy-deep text-white sm:min-h-[540px]"
+      className="group relative isolate flex h-[440px] flex-col overflow-hidden rounded-2xl bg-sand ring-1 ring-stone/70 sm:h-[470px]"
     >
-      <Image
-        src={s.image}
-        alt={s.imageAlt}
-        fill
-        // O card é alto e a foto é paisagem: com object-cover ela aparece com
-        // ~altura × 1,77 de largura (≈ 960px num card de 540px), não com a largura do card.
-        sizes="(min-width: 640px) 1000px, 900px"
-        className="-z-20 object-cover transition-transform duration-[900ms] ease-[var(--ease-out-quint)] group-hover:scale-[1.04]"
-      />
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(13,23,51,0)_15%,rgba(13,23,51,0.66)_45%,rgba(13,23,51,1)_100%)]" />
+      {/* A foto ocupa só o espaço acima do painel (e encolhe quando o painel cresce no hover) */}
+      <div className="relative min-h-0 flex-1 overflow-hidden">
+        <Image
+          src={s.image}
+          alt={s.imageAlt}
+          fill
+          // Área ~330px de altura com object-cover: a foto aparece com ~altura × 1,77 de largura
+          sizes="(min-width: 640px) 700px, 620px"
+          className="object-cover transition-transform duration-[900ms] ease-[var(--ease-out-quint)] card-hover:scale-[1.04]"
+        />
+      </div>
 
-      <span className="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1 text-[0.7rem] font-medium text-ink backdrop-blur">
-        {categories[s.category].label}
-      </span>
-
-      <div className="p-6 md:p-7">
-        <span className="grid size-10 place-items-center rounded-lg bg-copper text-white">
-          <SolutionIcon name={s.icon} className="size-5" />
-        </span>
-        <h3 className="mt-4 text-[1.5rem] leading-[1.15]">{s.title}</h3>
-        <p className="mt-2.5 max-w-sm text-[0.92rem] leading-relaxed text-white/75">{s.summary}</p>
-        <ul className="mt-4 flex flex-wrap gap-1.5">
-          {s.highlights.map((h) => (
-            <li key={h} className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[0.72rem] text-white/85 backdrop-blur-sm">
-              {h}
-            </li>
-          ))}
-        </ul>
-        <span className="mt-6 flex items-center justify-between border-t border-white/15 pt-4 text-sm font-medium">
-          Conhecer solução
-          <span className="grid size-9 place-items-center rounded-full bg-copper text-white transition-transform duration-500 group-hover:rotate-45">
-            <ArrowUpRight className="size-4" />
+      <div className="relative border-b-2 border-copper/0 bg-white px-6 pb-6 pt-5 transition-colors duration-500 card-hover:border-copper md:px-7">
+        <div className="flex items-end justify-between gap-5">
+          <div>
+            <h3 className="text-[1.35rem] leading-[1.15] text-ink">{s.title}</h3>
+            <p className="mt-2 text-[0.9rem] leading-relaxed text-muted">{s.summary}</p>
+          </div>
+          <span className="grid size-11 shrink-0 place-items-center rounded-full border border-ink/70 text-ink transition-colors duration-500 card-hover:border-navy card-hover:bg-navy card-hover:text-white">
+            <svg viewBox="0 0 16 16" aria-hidden className="size-4 transition-transform duration-500 card-hover:translate-x-0.5">
+              <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </span>
-        </span>
+        </div>
+
+        {/* Destaques: escondidos até o hover (ou foco pelo teclado) */}
+        <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[var(--ease-out-quint)] card-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr]">
+          <div className="min-h-0 overflow-hidden">
+            <ul className="flex flex-wrap gap-1.5 pt-4 opacity-0 transition-opacity duration-500 card-hover:opacity-100 group-focus-visible:opacity-100">
+              {s.highlights.map((h) => (
+                <li key={h} className="rounded-full border border-stone bg-paper px-2.5 py-1 text-[0.72rem] text-ink/75">
+                  {h}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </Link>
   );

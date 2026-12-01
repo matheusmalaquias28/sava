@@ -8,7 +8,7 @@ import { SolutionCard } from "../solution/SolutionCard";
 
 export function Solutions() {
   return (
-    <section id="solucoes" className="scroll-mt-24 bg-sand/50 py-24 md:py-32">
+    <section id="solucoes" className="scroll-mt-24 bg-sand/50 py-16 md:py-24">
       <div className="container-x">
         <div className="mx-auto max-w-3xl text-center">
           <div data-reveal>
@@ -32,12 +32,13 @@ export function Solutions() {
               <SolutionCard solution={s} />
             </li>
           ))}
-          <li data-reveal data-delay="0.12">
+          {/* Altura do próprio conteúdo, sem esticar até a altura dos cards da linha */}
+          <li data-reveal data-delay="0.12" className="self-start">
             <Link
               href="/contato"
-              className="group relative flex h-full min-h-[480px] flex-col justify-between overflow-hidden rounded-2xl bg-navy-deep p-7 text-white sm:min-h-[540px]"
+              className="group relative flex flex-col gap-12 overflow-hidden rounded-2xl bg-navy-deep p-7 text-white"
             >
-              <KnightSymbol className="pointer-events-none absolute -bottom-8 -right-6 h-72 w-auto opacity-[0.12]" knightFill="#fff" crownFill="#BF8055" />
+              <KnightSymbol className="pointer-events-none absolute -bottom-8 -right-6 h-56 w-auto opacity-[0.12]" knightFill="#fff" crownFill="#BF8055" />
               <Label tone="light">Diagnóstico</Label>
               <div className="relative">
                 <h3 className="text-[1.6rem] leading-[1.15]">Não sabe por onde começar?</h3>

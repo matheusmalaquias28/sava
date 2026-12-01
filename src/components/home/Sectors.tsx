@@ -50,7 +50,7 @@ export function Sectors() {
   const s = sectors[i];
   const go = (d: number) => setI((v) => (v + d + sectors.length) % sectors.length);
   return (
-    <section className="pb-24 md:pb-32">
+    <section className="pb-16 md:pb-24">
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>

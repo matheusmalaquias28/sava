@@ -5,12 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { legalPaths } from "@/lib/legal";
+import { DesktopNav } from "./DesktopNav";
 import { LanguageToggle } from "./LanguageToggle";
 import { SiteMenu } from "./SiteMenu";
-
-/** Vidro escuro usado nas cápsulas do header depois do scroll. */
-export const glassClass =
-  "border-white/12 bg-navy-deep/55 backdrop-blur-[22px] backdrop-saturate-[160%] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_50px_-22px_rgba(5,10,25,0.75)]";
 
 const timeFmt = new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
 const subscribeClock = (cb: () => void) => {
@@ -50,20 +47,26 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const glass = scrolled && !menu;
-  // Páginas claras (documentos legais): no topo, sem vidro, o header usa tons escuros
-  const ink = legalPaths.includes(pathname) && !scrolled && !menu;
-  const capsule = `rounded-2xl border transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ${
-    glass ? glassClass : "border-transparent"
-  }`;
+  // Fora da hero: barra branca sólida em largura total, com logo e textos escuros
+  const solid = scrolled && !menu;
+  // Páginas claras (documentos legais) também usam tons escuros já no topo
+  const ink = solid || (legalPaths.includes(pathname) && !menu);
+  const capsule = "rounded-2xl";
 
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-[95] px-3 pt-3 transition-transform duration-500 ease-[var(--ease-out-quint)] md:px-5 md:pt-4 ${
-          hidden && !menu ? "-translate-y-[130%]" : "translate-y-0"
-        }`}
+        className={`fixed inset-x-0 top-0 z-[95] isolate px-3 transition-[translate,padding] duration-700 ease-[var(--ease-out-quint)] md:px-5 ${
+          solid ? "py-1.5 md:py-2" : "pt-3 md:pt-4"
+        } ${hidden && !menu ? "-translate-y-[130%]" : "translate-y-0"}`}
       >
+        {/* Fundo branco que desce do topo quando a página sai da hero */}
+        <span
+          aria-hidden
+          className={`absolute inset-0 -z-10 bg-white shadow-[0_1px_0_rgba(15,22,38,0.08),0_12px_30px_-18px_rgba(15,22,38,0.25)] transition-[translate,opacity] duration-700 ease-[var(--ease-out-quint)] ${
+            solid ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
+          }`}
+        />
         <div className="flex w-full items-center justify-between gap-3">
           <Link
             href="/"
@@ -91,9 +94,11 @@ export function Header() {
             </span>
           </Link>
 
+          <DesktopNav ink={ink} className={`hidden h-[60px] items-center p-2 lg:flex ${capsule}`} />
+
           <div className={`flex h-14 items-center gap-1.5 p-1.5 md:h-[60px] md:gap-2 md:p-2 ${capsule}`}>
             <span
-              className={`hidden items-center gap-2 px-3 text-xs font-medium tracking-wide lg:flex ${ink ? "text-ink/60" : "text-white/70"}`}
+              className={`hidden items-center gap-2 px-3 text-xs font-medium tracking-wide xl:flex ${ink ? "text-ink/60" : "text-white/70"}`}
               translate="no"
             >
               <span className="size-1.5 rounded-full bg-copper" />
@@ -106,7 +111,7 @@ export function Header() {
               aria-label={menu ? "Fechar menu" : "Abrir menu"}
               aria-expanded={menu}
               aria-controls="site-menu"
-              className={`flex h-11 items-center gap-3 rounded-xl border px-4 text-[0.72rem] font-medium uppercase tracking-[0.16em] transition-colors ${
+              className={`flex h-11 items-center gap-3 rounded-xl border px-4 lg:hidden text-[0.72rem] font-medium uppercase tracking-[0.16em] transition-colors ${
                 ink ? "border-ink/12 bg-ink/5 text-ink hover:bg-ink/10" : "border-white/15 bg-white/8 text-white hover:bg-white/15"
               }`}
             >

@@ -48,16 +48,16 @@ export default function Home() {
         ]}
       />
       <Hero />
-      <Intro />
-      <Clients />
       <Solutions />
+      <Intro />
       <WhyBento />
+      <Clients />
       <Sectors />
       <Consorcio />
       <Method />
       <About />
       <InstagramFeed />
-      <section id="faq" className="scroll-mt-24 bg-sand/50 py-24 md:py-32">
+      <section id="faq" className="scroll-mt-24 bg-sand/50 py-16 md:py-24">
         <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
             <div data-reveal>

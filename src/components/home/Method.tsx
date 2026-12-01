@@ -30,7 +30,7 @@ export const methodSteps = [
 export function Method({ image = "/images/hero-3.webp", id = "metodo" }: { image?: string; id?: string }) {
   const [open, setOpen] = useState(0);
   return (
-    <section id={id} className="scroll-mt-24 py-24 md:py-32">
+    <section id={id} className="scroll-mt-24 py-16 md:py-24">
       <div className="container-x">
         <div className="max-w-2xl">
           <div data-reveal>
@@ -45,7 +45,7 @@ export function Method({ image = "/images/hero-3.webp", id = "metodo" }: { image
             {methodSteps.map((s, i) => {
               const isOpen = open === i;
               return (
-                <li key={s.n} data-reveal data-delay={i * 0.05} className={`rounded-2xl transition-colors duration-300 ${isOpen ? "bg-white shadow-[inset_3px_0_0_var(--color-copper)] ring-1 ring-stone/70" : "bg-sand/70 hover:bg-sand"}`}>
+                <li key={s.n} data-reveal data-delay={i * 0.05} className={`transition-colors duration-300 ${isOpen ? "bg-white shadow-[inset_3px_0_0_var(--color-copper)] ring-1 ring-stone/70" : "bg-sand/70 hover:bg-sand"}`}>
                   <button type="button" onClick={() => setOpen(i)} aria-expanded={isOpen} className="flex w-full items-center gap-5 px-6 py-6 text-left">
                     <span className={`font-head text-sm ${isOpen ? "text-copper" : "text-muted"}`}>{s.n}</span>
                     <span className="flex-1 font-head text-[1.1rem] text-ink">{s.title}</span>

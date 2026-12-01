@@ -23,7 +23,7 @@ export function ContactSection({
     { icon: Pin, label: "Escritório", value: fullAddress, href: site.mapsUrl },
   ];
   return (
-    <section id={id} className="scroll-mt-24 py-24 md:py-32">
+    <section id={id} className="scroll-mt-24 py-16 md:py-24">
       <div className="container-x">
         <div className="grid gap-4 lg:grid-cols-[0.85fr_1.15fr]">
           <div data-reveal className="flex flex-col justify-between rounded-3xl bg-navy-deep p-8 text-white md:p-10">

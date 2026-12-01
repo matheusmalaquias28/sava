@@ -84,7 +84,7 @@ export function SolutionDetailView({ s, d }: { s: Solution; d: SolutionDetail })
       </section>
 
       {/* CONTEXTO */}
-      <section className="py-24 md:py-32">
+      <section className="py-16 md:py-24">
         <div className="container-x grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           <div>
             <div data-reveal><Label>{d.context.eyebrow}</Label></div>
@@ -121,7 +121,7 @@ export function SolutionDetailView({ s, d }: { s: Solution; d: SolutionDetail })
       </section>
 
       {/* RISCOS */}
-      <section className="bg-sand/50 py-24 md:py-32">
+      <section className="bg-sand/50 py-16 md:py-24">
         <div className="container-x">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
@@ -145,7 +145,7 @@ export function SolutionDetailView({ s, d }: { s: Solution; d: SolutionDetail })
       </section>
 
       {/* LINHA DO TEMPO */}
-      <section className="bg-navy-deep py-24 text-white md:py-32">
+      <section className="bg-navy-deep py-16 text-white md:py-24">
         <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div className="lg:sticky lg:top-32 lg:self-start">
             <div data-reveal><Label tone="light">{d.timeline.eyebrow}</Label></div>
@@ -173,7 +173,7 @@ export function SolutionDetailView({ s, d }: { s: Solution; d: SolutionDetail })
       </section>
 
       {/* COBERTURAS */}
-      <section className="py-24 md:py-32">
+      <section className="py-16 md:py-24">
         <div className="container-x">
           <div className="mx-auto max-w-2xl text-center">
             <div data-reveal><Label>{d.coverage.eyebrow}</Label></div>
@@ -208,7 +208,7 @@ export function SolutionDetailView({ s, d }: { s: Solution; d: SolutionDetail })
       </section>
 
       {/* CHECKLIST */}
-      <section className="pb-24 md:pb-32">
+      <section className="pb-16 md:pb-24">
         <div className="container-x">
           <div className="grid overflow-hidden rounded-3xl bg-navy text-white lg:grid-cols-2">
             <MediaSlot
@@ -238,7 +238,7 @@ export function SolutionDetailView({ s, d }: { s: Solution; d: SolutionDetail })
       </section>
 
       {/* COMO FUNCIONA */}
-      <section className="bg-sand/50 py-24 md:py-32">
+      <section className="bg-sand/50 py-16 md:py-24">
         <div className="container-x">
           <div className="max-w-2xl">
             <div data-reveal><Label>Como funciona</Label></div>
@@ -257,7 +257,7 @@ export function SolutionDetailView({ s, d }: { s: Solution; d: SolutionDetail })
       </section>
 
       {/* PARA QUEM É + EXCLUSÕES */}
-      <section className="py-24 md:py-32">
+      <section className="py-16 md:py-24">
         <div className="container-x grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
           <div data-reveal className="overflow-hidden rounded-2xl bg-sand/60">
             <MediaSlot
@@ -302,7 +302,7 @@ export function SolutionDetailView({ s, d }: { s: Solution; d: SolutionDetail })
 
       {/* CLIENTES */}
       {cases.length > 0 && (
-        <section className="pb-24 md:pb-32">
+        <section className="pb-16 md:pb-24">
           <div className="container-x">
             <div className="grid overflow-hidden rounded-2xl border border-stone bg-white md:grid-cols-[1fr_2fr]">
               <div className="border-b border-stone p-8 md:border-b-0 md:border-r">
@@ -331,7 +331,7 @@ export function SolutionDetailView({ s, d }: { s: Solution; d: SolutionDetail })
       )}
 
       {/* FAQ */}
-      <section className="bg-sand/50 py-24 md:py-32">
+      <section className="bg-sand/50 py-16 md:py-24">
         <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
             <div data-reveal><Label>Perguntas frequentes</Label></div>
@@ -348,7 +348,7 @@ export function SolutionDetailView({ s, d }: { s: Solution; d: SolutionDetail })
       <ContactSection id="cotacao" title={`Solicite sua cotação de ${s.menuTitle}`} defaultSolution={s.slug} />
 
       {/* OUTRAS SOLUÇÕES */}
-      <section className="pb-24 md:pb-32">
+      <section className="pb-16 md:pb-24">
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>

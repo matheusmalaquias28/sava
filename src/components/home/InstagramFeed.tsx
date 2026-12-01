@@ -10,7 +10,7 @@ export function InstagramFeed() {
   const posts = instagramPosts;
 
   return (
-    <section id="instagram" className="scroll-mt-24 py-24 md:py-32">
+    <section id="instagram" className="scroll-mt-24 py-16 md:py-24">
       <div className="container-x">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
