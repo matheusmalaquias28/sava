@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { Label } from "../Button";
+import { partners } from "@/lib/partners";
+import { PartnerCard } from "./PartnerCard";
 export function Intro() {
   return (
     <section className="relative overflow-hidden py-16 md:py-24">
@@ -28,6 +30,23 @@ export function Intro() {
             Somos o parceiro que organiza toda a parte de seguros e benefícios da sua empresa, com mais
             qualidade de atendimento e redução real de custos.
           </p>
+        </div>
+
+        {/* Sócios: quem está por trás do "parceiro" do manifesto */}
+        <div className="mx-auto mt-16 max-w-4xl md:mt-20">
+          <div data-reveal className="flex items-center gap-4 text-sm text-muted">
+            <span className="h-px flex-1 bg-ink/10" />
+            <span>Os sócios por trás de cada atendimento</span>
+            <span className="h-px flex-1 bg-ink/10" />
+          </div>
+          {/* Celular: carrossel com deslize lateral; a partir de sm: grade de 3 */}
+          <ul className="-mx-5 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0">
+            {partners.map((p, i) => (
+              <li key={p.slug} data-reveal data-delay={0.05 + i * 0.08} className="w-[80%] shrink-0 snap-center sm:w-auto">
+                <PartnerCard partner={p} index={i} />
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

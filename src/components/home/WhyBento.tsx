@@ -34,7 +34,7 @@ export function WhyBento() {
         <div className="mt-14 grid gap-4 lg:grid-cols-3 lg:grid-rows-[minmax(300px,auto)_minmax(300px,auto)]">
           {/* 01 imagem alta */}
           <div data-reveal className="group relative min-h-[420px] overflow-hidden rounded-2xl lg:row-span-2">
-            <Image src="/images/hero-1.webp" alt="Especialista da Savá em reunião com empresário" fill sizes="(min-width:1024px) 1150px, max(100vw, 760px)" className="object-cover object-[65%_center] transition-transform duration-[1400ms] ease-[var(--ease-out-quint)] card-hover:scale-[1.05]" />
+            <Image src="/images/concierge-socio.webp" alt="Sócio da Savá Seguros em palestra" fill sizes="(min-width:1024px) 1150px, max(100vw, 760px)" className="object-cover object-[58%_center] transition-transform duration-[1400ms] ease-[var(--ease-out-quint)] card-hover:scale-[1.05]" />
             <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/10 to-transparent" />
             <span className="absolute left-5 top-5 flex items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-[0.72rem] font-medium text-ink backdrop-blur">
               <span className="relative flex size-2">
