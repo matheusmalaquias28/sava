@@ -94,11 +94,11 @@ export function Header() {
             </span>
           </Link>
 
-          <DesktopNav ink={ink} className={`hidden h-[60px] items-center p-2 lg:flex ${capsule}`} />
+          <DesktopNav ink={ink} className={`hidden h-[60px] items-center p-2 xl:flex ${capsule}`} />
 
           <div className={`flex h-14 items-center gap-1.5 p-1.5 md:h-[60px] md:gap-2 md:p-2 ${capsule}`}>
             <span
-              className={`hidden items-center gap-2 px-3 text-xs font-medium tracking-wide xl:flex ${ink ? "text-ink/60" : "text-white/70"}`}
+              className={`hidden items-center gap-2 px-3 text-xs font-medium tracking-wide 2xl:flex ${ink ? "text-ink/60" : "text-white/70"}`}
               translate="no"
             >
               <span className="size-1.5 rounded-full bg-copper" />
@@ -111,7 +111,7 @@ export function Header() {
               aria-label={menu ? "Fechar menu" : "Abrir menu"}
               aria-expanded={menu}
               aria-controls="site-menu"
-              className={`flex h-11 items-center gap-3 rounded-xl border px-4 lg:hidden text-[0.72rem] font-medium uppercase tracking-[0.16em] transition-colors ${
+              className={`flex h-11 items-center gap-3 rounded-xl border px-4 xl:hidden text-[0.72rem] font-medium uppercase tracking-[0.16em] transition-colors ${
                 ink ? "border-ink/12 bg-ink/5 text-ink hover:bg-ink/10" : "border-white/15 bg-white/8 text-white hover:bg-white/15"
               }`}
             >

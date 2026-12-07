@@ -1,9 +1,8 @@
 import { Hero } from "@/components/home/Hero";
-import { Intro } from "@/components/home/Intro";
 import { Clients } from "@/components/home/Clients";
 import { Solutions } from "@/components/home/Solutions";
-import { WhyBento } from "@/components/home/WhyBento";
-import { Method } from "@/components/home/Method";
+import { MethodPreview } from "@/components/home/MethodPreview";
+import { TeamSection } from "@/components/TeamSection";
 import { Sectors } from "@/components/home/Sectors";
 import { Consorcio } from "@/components/home/Consorcio";
 import { About } from "@/components/home/About";
@@ -49,12 +48,11 @@ export default function Home() {
       />
       <Hero />
       <Solutions />
-      <Intro />
-      <WhyBento />
+      <MethodPreview />
       <Clients />
       <Sectors />
       <Consorcio />
-      <Method />
+      <TeamSection className="bg-sand/50" />
       <About />
       <InstagramFeed />
       <section id="faq" className="scroll-mt-24 bg-sand/50 py-16 md:py-24">

@@ -3,7 +3,7 @@ import type { Partner } from "@/lib/partners";
 import { ArrowUpRight } from "../Icons";
 
 /**
- * Card retangular do sócio. Em repouso mostra área, nome e função; no hover
+ * Card retangular do sócio (só na seção institucional). Em repouso mostra função e nome; no hover
  * (ou foco/toque) a foto aproxima, o painel sobe e revela a apresentação.
  * No celular abre ao tocar (foco).
  */
@@ -36,9 +36,8 @@ export function PartnerCard({ partner: p, index }: { partner: Partner; index: nu
       </div>
 
       <div className="absolute inset-x-0 bottom-0 p-6">
-        <p className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-copper-light">{p.area}</p>
+        <p className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-copper-light">{p.role}</p>
         <h3 className="mt-2 font-head text-[1.45rem] leading-tight">{p.name}</h3>
-        <p className="mt-1 text-sm text-white/65">{p.role}</p>
 
         {/* Conteúdo extra: abre com grid-rows 0fr → 1fr */}
         <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-700 ease-[var(--ease-out-quint)] group-hover:grid-rows-[1fr] group-focus-within:grid-rows-[1fr]">

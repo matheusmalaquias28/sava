@@ -22,6 +22,8 @@ type Item =
 
 const items: Item[] = [
   { kind: "link", label: "Início", href: "/", match: (p) => p === "/" },
+  { kind: "link", label: "Quem Somos", href: "/#sobre", match: () => false },
+  { kind: "link", label: "Método Savá", href: "/metodo-sava", match: (p) => p === "/metodo-sava" },
   ...groups.map((g): Item => {
     // Categoria com uma só solução (Consórcio) vira link direto, sem dropdown
     if (g.items.length === 1) {
@@ -67,7 +69,7 @@ export function DesktopNav({ ink, className = "" }: { ink: boolean; className?: 
     closeTimer.current = setTimeout(() => setOpen(null), 140);
   };
 
-  const base = "flex h-11 items-center gap-1.5 rounded-xl px-3 text-[0.84rem] font-medium tracking-[-0.005em] transition-colors xl:px-3.5";
+  const base = "flex h-11 items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 text-[0.84rem] font-medium tracking-[-0.005em] transition-colors 2xl:px-3.5";
   const tone = (active: boolean) =>
     ink
       ? active

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { fullAddress, lines, site, whatsappLink } from "@/lib/site";
+import { fullAddress, site } from "@/lib/site";
+import { attendantPhone, attendantWhatsapp, team } from "@/lib/team";
+import { TeamSection } from "@/components/TeamSection";
 import { ContactSection } from "@/components/ContactSection";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
@@ -29,11 +31,11 @@ export default function ContatoPage() {
           </h1>
           <dl data-reveal data-delay="0.1" className="mt-10 grid max-w-3xl gap-6 text-sm sm:grid-cols-3">
             <div>
-              <dt className="text-white/55">WhatsApp</dt>
-              {Object.entries(lines).map(([key, l]) => (
-                <dd key={key} className="mt-1 text-white">
-                  <a href={whatsappLink(undefined, key as keyof typeof lines)} target="_blank" rel="noopener noreferrer">
-                    <span className="text-white/55">{l.label}:</span> {l.display}
+              <dt className="text-white/55">WhatsApp por ramo</dt>
+              {team.map((a) => (
+                <dd key={a.slug} className="mt-1 text-white">
+                  <a href={attendantWhatsapp(a)} target="_blank" rel="noopener noreferrer">
+                    <span className="text-white/55">{a.branch}:</span> {attendantPhone(a).display}
                   </a>
                 </dd>
               ))}
@@ -49,6 +51,7 @@ export default function ContatoPage() {
           </dl>
         </div>
       </section>
+      <TeamSection title="Fale direto com o responsável pelo seu ramo" />
       <ContactSection title="Conte o momento da sua empresa" />
       <section className="pb-24">
         <div className="container-x">

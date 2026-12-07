@@ -1,6 +1,7 @@
 import { solutions } from "@/lib/solutions";
 import { getSolutionDetail } from "@/lib/details";
-import { fullAddress, lines, site } from "@/lib/site";
+import { fullAddress, site } from "@/lib/site";
+import { attendantPhone, team } from "@/lib/team";
 
 /** Resumo do site para buscadores e assistentes de IA (padrão llms.txt). */
 export function GET() {
@@ -15,7 +16,7 @@ export function GET() {
     ...solutions.map((s) => `- [${s.title}](${site.url}/solucoes/${s.slug}): ${getSolutionDetail(s.slug)?.metaDescription ?? s.summary}`),
     "",
     "## Contato",
-    ...Object.values(lines).map((l) => `- WhatsApp ${l.label.toLowerCase()}: ${l.display}`),
+    ...team.map((a) => `- WhatsApp ${a.branch.toLowerCase()} (${a.name}): ${attendantPhone(a).display}`),
     `- E-mail: ${site.email}`,
     `- Contato: ${site.url}/contato`,
     "",

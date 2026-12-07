@@ -4,6 +4,7 @@ import { solutions, solutionsByCategory } from "@/lib/solutions";
 import { whatsappLink } from "@/lib/site";
 import { Button, Label } from "@/components/Button";
 import { CtaBanner } from "@/components/CtaBanner";
+import { team } from "@/lib/team";
 import { SolutionCard } from "@/components/solution/SolutionCard";
 import { JsonLd } from "@/components/JsonLd";
 import { absoluteUrl, breadcrumbJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
@@ -94,7 +95,7 @@ export default function SolutionsIndex() {
       ))}
 
       <div className="pb-8" />
-      <CtaBanner />
+      <CtaBanner people={team} />
     </>
   );
 }

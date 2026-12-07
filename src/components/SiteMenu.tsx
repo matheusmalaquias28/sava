@@ -3,7 +3,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useEffect } from "react";
-import { fullAddress, lines, site, whatsappLink, type Line } from "@/lib/site";
+import { fullAddress, site } from "@/lib/site";
+import { attendantPhone, attendantWhatsapp, team } from "@/lib/team";
+import { AttendantPhoto } from "./solution/ConsultantAvatar";
 import { solutionsByCategory } from "@/lib/solutions";
 import { ArrowUpRight, Instagram, Linkedin, Mail, NavIcon, Pin, SolutionIcon, WhatsApp } from "./Icons";
 
@@ -12,7 +14,7 @@ const groups = solutionsByCategory();
 const institutional = [
   { label: "Início", href: "/" },
   { label: "Quem somos", href: "/#sobre" },
-  { label: "Método Savá", href: "/#metodo" },
+  { label: "Método Savá", href: "/metodo-sava" },
   { label: "Clientes", href: "/#clientes" },
   { label: "Contato", href: "/contato" },
 ];
@@ -125,26 +127,25 @@ export function SiteMenu({ open, onClose }: { open: boolean; onClose: () => void
             <div {...reveal(2)}>
               <Eyebrow>Fale com um especialista</Eyebrow>
               <div className="mt-4 space-y-2">
-                {(Object.keys(lines) as Line[]).map((key) => {
-                  const l = lines[key];
-                  return (
-                    <a
-                      key={key}
-                      href={whatsappLink(undefined, key)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-center justify-between rounded-xl border border-white/12 bg-white/[0.04] p-4 transition-colors hover:border-copper/60 hover:bg-white/[0.08]"
-                    >
-                      <span>
-                        <span className="block text-xs text-white/50">{l.label}</span>
-                        <span className="mt-0.5 block font-head text-[1.05rem] tabular-nums">{l.display}</span>
-                      </span>
-                      <span className="grid size-10 place-items-center rounded-lg bg-copper text-white transition-colors group-hover:bg-copper-dark">
-                        <WhatsApp className="size-4" />
-                      </span>
-                    </a>
-                  );
-                })}
+                {team.map((a) => (
+                  <a
+                    key={a.slug}
+                    href={attendantWhatsapp(a)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-3.5 rounded-xl border border-white/12 bg-white/[0.04] p-3 transition-colors hover:border-copper/60 hover:bg-white/[0.08]"
+                  >
+                    <AttendantPhoto attendant={a} size={44} ring="navy" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-xs text-white/50">{a.branch}</span>
+                      <span className="mt-0.5 block font-head text-[1rem] leading-tight">{a.name}</span>
+                      <span className="block text-xs tabular-nums text-white/55">{attendantPhone(a).display}</span>
+                    </span>
+                    <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-copper text-white transition-colors group-hover:bg-copper-dark">
+                      <WhatsApp className="size-4" />
+                    </span>
+                  </a>
+                ))}
               </div>
             </div>
 

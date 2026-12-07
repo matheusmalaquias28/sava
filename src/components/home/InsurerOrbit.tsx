@@ -19,10 +19,10 @@ const outer: Slot[] = [
   { size: 14 },
 ];
 const inner: Slot[] = [
-  { logo: L("itau", "Itaú Seguros"), size: 40 },
-  { size: 12 },
   { size: 16 },
-  { logo: L("bb-seguros", "BB Seguros"), size: 40 },
+  { size: 12 },
+  { size: 18 },
+  { size: 10 },
   { size: 14 },
 ];
 

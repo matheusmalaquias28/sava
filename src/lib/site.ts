@@ -55,7 +55,7 @@ export const fullAddress = `${site.address.street}, ${site.address.complement}, 
 export const navLinks = [
   { label: "Soluções", href: "/solucoes" },
   { label: "Clientes", href: "/#clientes" },
-  { label: "Método", href: "/#metodo" },
+  { label: "Método Savá", href: "/metodo-sava" },
   { label: "Quem somos", href: "/#sobre" },
   { label: "Contato", href: "/contato" },
 ];

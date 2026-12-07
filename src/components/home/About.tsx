@@ -1,6 +1,9 @@
 import Image from "next/image";
+import { partners } from "@/lib/partners";
 import { Label } from "../Button";
+import { PartnerCard } from "./PartnerCard";
 
+/** Quem somos: apresentação institucional e os sócios (únicos lugares onde eles aparecem). */
 export function About() {
   return (
     <section id="sobre" className="scroll-mt-24 py-16 md:py-24">
@@ -29,6 +32,22 @@ export function About() {
               </p>
             </div>
           </div>
+        </div>
+
+        {/* Sócios */}
+        <div className="mx-auto mt-16 max-w-5xl md:mt-20">
+          <div data-reveal className="flex items-center gap-4 text-sm text-muted">
+            <span>Os sócios da Savá</span>
+            <span className="h-px flex-1 bg-ink/10" />
+          </div>
+          {/* Celular: carrossel com deslize lateral; a partir de sm: grade de 3 */}
+          <ul className="-mx-5 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0">
+            {partners.map((p, i) => (
+              <li key={p.slug} data-reveal data-delay={0.05 + i * 0.08} className="w-[80%] shrink-0 snap-center sm:w-auto">
+                <PartnerCard partner={p} index={i} />
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

@@ -10,7 +10,7 @@ const sectors = [
   {
     title: "Indústria e logística",
     text: "Patrimônio, estoques, máquinas e frota protegidos para que a operação não pare.",
-    image: "/images/empresarial.webp",
+    image: "/images/setor-industria.webp",
     links: [
       { label: "Seguro Empresarial", href: "/solucoes/seguro-empresarial" },
       { label: "Frota", href: "/solucoes/seguro-frota" },
@@ -19,7 +19,7 @@ const sectors = [
   {
     title: "Portos e transporte",
     text: "Cargas nacionais e internacionais, responsabilidade do transportador e equipamentos.",
-    image: "/images/transporte.webp",
+    image: "/images/setor-portos.webp",
     links: [
       { label: "Transporte e Equipamentos", href: "/solucoes/transporte-e-equipamentos" },
       { label: "Garantia", href: "/solucoes/seguro-garantia" },
@@ -28,7 +28,7 @@ const sectors = [
   {
     title: "Tecnologia e serviços",
     text: "Dados, contratos e decisões de gestão protegidos contra ataques, erros e reclamações.",
-    image: "/images/cyber.webp",
+    image: "/images/setor-tecnologia.webp",
     links: [
       { label: "Seguro Cyber", href: "/solucoes/seguro-cyber" },
       { label: "D&O e E&O", href: "/solucoes/d-o-e-e-o" },
@@ -37,7 +37,7 @@ const sectors = [
   {
     title: "Engenharia e construção",
     text: "Obras, contratos e licitações com garantias e responsabilidade civil sob medida.",
-    image: "/images/rc.webp",
+    image: "/images/setor-engenharia.webp",
     links: [
       { label: "Responsabilidade Civil", href: "/solucoes/responsabilidade-civil" },
       { label: "Seguro Garantia", href: "/solucoes/seguro-garantia" },

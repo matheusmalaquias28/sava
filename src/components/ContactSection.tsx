@@ -1,8 +1,10 @@
-import { fullAddress, lineFor, lines, site, whatsappLink } from "@/lib/site";
-import { whatsappForSolution } from "@/lib/whatsapp";
+import { fullAddress, site } from "@/lib/site";
+import { getSolution } from "@/lib/solutions";
+import { attendantFor, attendantPhone, attendantWhatsapp } from "@/lib/team";
 import { ContactForm } from "./ContactForm";
 import { Label } from "./Button";
 import { Mail, Phone, Pin, WhatsApp } from "./Icons";
+import { AttendantPhoto } from "./solution/ConsultantAvatar";
 
 export function ContactSection({
   title = "Fale com um especialista da Savá",
@@ -15,10 +17,13 @@ export function ContactSection({
   defaultSolution?: string;
   id?: string;
 }) {
-  const line = lines[lineFor(defaultSolution)];
+  // Em páginas de solução, o contato é o do responsável pelo ramo
+  const a = defaultSolution ? attendantFor(defaultSolution) : null;
+  const phone = a ? attendantPhone(a) : { display: site.phoneDisplay, tel: site.phoneHref };
+  const wa = a ? attendantWhatsapp(a, getSolution(defaultSolution!)?.title) : null;
   const items = [
-    { icon: WhatsApp, label: `WhatsApp ${line.label.toLowerCase()}`, value: line.display, href: defaultSolution ? whatsappForSolution(defaultSolution) : whatsappLink() },
-    { icon: Phone, label: "Telefone", value: line.display, href: line.tel },
+    ...(a && wa ? [{ icon: WhatsApp, label: `WhatsApp de ${a.name}`, value: phone.display, href: wa }] : []),
+    { icon: Phone, label: "Telefone", value: phone.display, href: phone.tel },
     { icon: Mail, label: "E-mail", value: site.email, href: `mailto:${site.email}` },
     { icon: Pin, label: "Escritório", value: fullAddress, href: site.mapsUrl },
   ];
@@ -31,6 +36,15 @@ export function ContactSection({
               <Label tone="light">Contato</Label>
               <h2 className="mt-5 text-[2rem] leading-[1.1] md:text-[2.6rem]">{title}</h2>
               <p className="mt-5 max-w-md leading-relaxed text-white/65">{text}</p>
+              {a && (
+                <div className="mt-8 flex items-center gap-4 rounded-2xl border border-white/12 bg-white/[0.05] p-4">
+                  <AttendantPhoto attendant={a} size={56} ring="navy" />
+                  <div>
+                    <p className="text-xs text-white/55">Responsável por {a.branch.toLowerCase()}</p>
+                    <p className="mt-0.5 font-head text-[1.1rem]">{a.name}</p>
+                  </div>
+                </div>
+              )}
             </div>
             <ul className="mt-12 divide-y divide-white/10 border-y border-white/10">
               {items.map((c) => (

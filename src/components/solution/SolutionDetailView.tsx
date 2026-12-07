@@ -1,15 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { categories, solutions, type Solution } from "@/lib/solutions";
-import { clientsForSolution } from "@/lib/clients";
-import { whatsappForSolution } from "@/lib/whatsapp";
+import { contactForSolution } from "@/lib/team";
 import type { SolutionDetail } from "@/lib/details/types";
 import { Button, Label } from "@/components/Button";
 import { ContactSection } from "@/components/ContactSection";
 import { CtaBanner } from "@/components/CtaBanner";
 import { Faq } from "@/components/Faq";
 import { ArrowUpRight, Check, SolutionIcon } from "@/components/Icons";
-import { ClientMark } from "@/components/home/Clients";
 import { MediaSlot } from "@/components/MediaSlot";
 import { ConsultantAvatar } from "./ConsultantAvatar";
 import { DetailIcon } from "./DetailIcon";
@@ -25,8 +23,7 @@ function X({ className }: { className?: string }) {
 
 /** Página completa de uma solução, montada a partir do conteúdo em src/lib/details. */
 export function SolutionDetailView({ s, d }: { s: Solution; d: SolutionDetail }) {
-  const wa = whatsappForSolution(s.slug);
-  const cases = clientsForSolution(s.slug);
+  const { attendant, whatsapp: wa } = contactForSolution(s.slug);
   const related = [
     ...solutions.filter((o) => o.category === s.category && o.slug !== s.slug),
     ...solutions.filter((o) => o.category !== s.category),
@@ -62,7 +59,7 @@ export function SolutionDetailView({ s, d }: { s: Solution; d: SolutionDetail })
             </div>
             <div data-reveal data-delay="0.2" className="flex flex-wrap items-center gap-3">
               <ConsultantAvatar slug={s.slug} />
-              <Button href={wa} variant="gold" icon="whatsapp">Falar com especialista</Button>
+              <Button href={wa} variant="gold" icon="whatsapp">{`Falar com ${attendant.firstName}`}</Button>
               <Button href="#cotacao" variant="outline-light">Solicitar cotação</Button>
             </div>
           </div>
@@ -300,36 +297,6 @@ export function SolutionDetailView({ s, d }: { s: Solution; d: SolutionDetail })
         </div>
       </section>
 
-      {/* CLIENTES */}
-      {cases.length > 0 && (
-        <section className="pb-16 md:pb-24">
-          <div className="container-x">
-            <div className="grid overflow-hidden rounded-2xl border border-stone bg-white md:grid-cols-[1fr_2fr]">
-              <div className="border-b border-stone p-8 md:border-b-0 md:border-r">
-                <Label>Quem já confia</Label>
-                <p className="mt-4 font-head text-[1.4rem] leading-snug">Empresas que contam com a Savá em {s.menuTitle.toLowerCase()}</p>
-              </div>
-              <ul
-                className={`grid gap-px bg-stone ${
-                  cases.length === 1 ? "grid-cols-1" : cases.length === 2 ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3"
-                }`}
-              >
-                {cases.map((c, i) => (
-                  <li
-                    key={c.name}
-                    className={`group/logo flex min-h-[120px] items-center justify-center bg-white p-6 ${
-                      cases.length >= 3 && cases.length % 2 === 1 && i === cases.length - 1 ? "col-span-2 sm:col-span-1" : ""
-                    }`}
-                  >
-                    <ClientMark client={c} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* FAQ */}
       <section className="bg-sand/50 py-16 md:py-24">
         <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
@@ -370,7 +337,7 @@ export function SolutionDetailView({ s, d }: { s: Solution; d: SolutionDetail })
         </div>
       </section>
 
-      <CtaBanner whatsapp={wa} />
+      <CtaBanner people={[attendant]} service={s.title} />
     </>
   );
 }

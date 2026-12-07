@@ -21,6 +21,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       images: [absoluteUrl("/images/hero-3.webp")],
     },
+    {
+      url: absoluteUrl("/metodo-sava"),
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+      images: ["/images/hero-1.webp", "/images/hero-2.webp"].map(absoluteUrl),
+    },
     ...solutions.map((s) => {
       const d = solutionDetails[s.slug];
       return {

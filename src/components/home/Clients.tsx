@@ -46,12 +46,11 @@ export function Clients() {
             {clients.map((c, i) => (
               <li
                 key={c.name}
-                className={`group/logo flex min-h-[140px] flex-col items-center justify-center gap-3 bg-white px-4 py-6 text-center ${
+                className={`group/logo flex min-h-[140px] items-center justify-center bg-white px-4 py-6 ${
                   i === clients.length - 1 && clients.length % 2 === 1 ? "col-span-2 sm:col-span-1" : ""
                 }`}
               >
                 <ClientMark client={c} />
-                <span className="text-xs text-muted">{c.solutions.map((s) => s.label).join(" · ")}</span>
               </li>
             ))}
           </ul>

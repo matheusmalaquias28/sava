@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { fullAddress, lines, site, whatsappLink } from "@/lib/site";
+import { fullAddress, site, whatsappLink } from "@/lib/site";
+import { attendantPhone, attendantWhatsapp, team } from "@/lib/team";
 import { solutionsByCategory } from "@/lib/solutions";
 import { legalPages } from "@/lib/legal";
 import { CookiePreferencesButton } from "./CookieConsent";
@@ -9,9 +10,9 @@ import { Instagram, Linkedin, WhatsApp } from "./Icons";
 const institutional = [
   { label: "Início", href: "/" },
   { label: "Soluções", href: "/solucoes" },
-  { label: "Clientes", href: "/#clientes" },
-  { label: "Método Savá", href: "/#metodo" },
   { label: "Quem somos", href: "/#sobre" },
+  { label: "Método Savá", href: "/metodo-sava" },
+  { label: "Clientes", href: "/#clientes" },
   { label: "Perguntas frequentes", href: "/#faq" },
   { label: "Contato", href: "/contato" },
 ];
@@ -81,9 +82,9 @@ export function Footer() {
         <div className="grid gap-6 border-b border-white/10 py-8 text-sm md:grid-cols-3">
           <div>
             <p className="text-xs text-white/45">Telefone e WhatsApp</p>
-            {Object.entries(lines).map(([key, l]) => (
-              <a key={key} href={whatsappLink(undefined, key as keyof typeof lines)} target="_blank" rel="noopener noreferrer" className="mt-1 block text-white hover:text-copper-soft">
-                <span className="text-white/45">{l.label}:</span> {l.display}
+            {team.map((a) => (
+              <a key={a.slug} href={attendantWhatsapp(a)} target="_blank" rel="noopener noreferrer" className="mt-1 block text-white hover:text-copper-soft">
+                <span className="text-white/45">{a.branch}:</span> {attendantPhone(a).display}
               </a>
             ))}
           </div>
