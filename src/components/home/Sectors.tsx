@@ -11,7 +11,8 @@ const sectors = [
     title: "Indústria e logística",
     text: "Patrimônio, estoques, máquinas e frota protegidos para que a operação não pare.",
     image: "/images/setor-industria.webp",
-    position: "object-top",
+    // No celular mostra o lado esquerdo do galpão (o homem fica fora do quadro)
+    position: "object-[0%_top] md:object-top",
     links: [
       { label: "Seguro Empresarial", href: "/solucoes/seguro-empresarial" },
       { label: "Frota", href: "/solucoes/seguro-frota" },
