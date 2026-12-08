@@ -94,6 +94,7 @@ export function siteJsonLd() {
         ],
         contactPoint: [
           { "@type": "ContactPoint", contactType: "sales", name: "Seguros", telephone: "+55-27-99916-8796", areaServed: "BR", availableLanguage: "Portuguese" },
+          { "@type": "ContactPoint", contactType: "sales", name: "Benefícios", telephone: "+55-27-99238-6501", areaServed: "BR", availableLanguage: "Portuguese" },
           { "@type": "ContactPoint", contactType: "sales", name: "Consórcio", telephone: "+55-27-99757-9584", areaServed: "BR", availableLanguage: "Portuguese" },
         ],
         founder: [

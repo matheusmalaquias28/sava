@@ -27,7 +27,7 @@ export const methodSteps = [
   {
     n: "02",
     title: "Cotação em todo o mercado",
-    text: "Levamos o seu risco a todas as seguradoras disponíveis ao mesmo tempo, com cotação online. Uma solicitação, todas as propostas lado a lado.",
+    text: "Trabalhamos com mais de 40 seguradoras parceiras, sem vínculo com uma marca específica. A escolha é sempre pela melhor combinação de preço e qualidade para o seu risco.",
     gain: "Concorrência real entre seguradoras",
   },
   {

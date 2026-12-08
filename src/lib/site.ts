@@ -32,13 +32,10 @@ export const site = {
 /** Cada linha de atendimento tem o seu WhatsApp. */
 export const lines = {
   seguros: { label: "Seguros", service: "seguros para a minha empresa", whatsapp: "5527999168796", display: "(27) 99916-8796", tel: "tel:+5527999168796" },
+  beneficios: { label: "Benefícios", service: "benefícios para a minha equipe", whatsapp: "5527992386501", display: "(27) 99238-6501", tel: "tel:+5527992386501" },
   consorcio: { label: "Consórcio", service: "consórcio", whatsapp: "5527997579584", display: "(27) 99757-9584", tel: "tel:+5527997579584" },
 } as const;
 export type Line = keyof typeof lines;
-
-export function lineFor(slug?: string | null): Line {
-  return slug === "consorcio" ? "consorcio" : "seguros";
-}
 
 /** Mensagem padrão: deixa claro que o contato veio do site e qual serviço interessa. */
 export function siteMessage(service: string) {

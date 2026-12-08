@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button, Label } from "@/components/Button";
 import { CtaBanner } from "@/components/CtaBanner";
-import { InsurerGrid } from "@/components/InsurerGrid";
+import { InsurerMarquee } from "@/components/InsurerMarquee";
 import { JsonLd } from "@/components/JsonLd";
 import { ArrowRight, Check } from "@/components/Icons";
 import { InsurerOrbit } from "@/components/home/InsurerOrbit";
@@ -202,24 +202,30 @@ export default function MetodoSavaPage() {
       {/* 03 · SEGURADORAS */}
       <section id="seguradoras" className="scroll-mt-24 bg-navy-deep py-16 text-white md:py-24">
         <div className="container-x">
-          <div className="grid gap-6 md:grid-cols-2 md:items-end">
-            <div>
-              <div data-reveal>
-                <Chapter n="03" light>As seguradoras</Chapter>
-              </div>
-              <h2 data-reveal data-delay="0.05" className="mt-6 max-w-xl text-[2rem] leading-[1.12] md:text-[2.9rem]">
-                Todo o mercado na mesa, a favor da sua empresa
-              </h2>
+          <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+            <div data-reveal>
+              <Chapter n="03" light>As seguradoras</Chapter>
             </div>
-            <p data-reveal data-delay="0.1" className="max-w-md leading-relaxed text-white/65 md:justify-self-end">
-              Trabalhamos com mais de 20 seguradoras parceiras, sem vínculo com uma marca específica. A escolha é
-              sempre pela melhor combinação de preço e qualidade para o seu risco.
+            <h2 data-reveal data-delay="0.05" className="mt-6 max-w-2xl text-[2rem] leading-[1.12] md:text-[2.9rem]">
+              Todo o mercado na mesa, a favor da sua empresa
+            </h2>
+            <p data-reveal data-delay="0.1" className="mt-5 max-w-xl leading-relaxed text-white/65">
+              Das grandes seguradoras às especializadas, todas recebem o mesmo desenho de coberturas ao mesmo
+              tempo. Você compara propostas reais, lado a lado, e decide com clareza.
             </p>
           </div>
-          <div className="mt-12">
-            <InsurerGrid />
-          </div>
-          <div data-reveal className="mt-10">
+        </div>
+
+        {/* Duas faixas infinitas de logos, uma para cada lado (largura total) */}
+        <div data-reveal className="mt-12 md:mt-16">
+          <InsurerMarquee />
+        </div>
+
+        <div className="container-x mt-12 flex flex-col items-center text-center md:mt-16">
+          <p data-reveal className="font-head text-[1.6rem] leading-tight md:text-[2rem]">
+            <span className="text-copper-light">+40</span> seguradoras parceiras
+          </p>
+          <div data-reveal data-delay="0.05" className="mt-8">
             <Button href={whatsappLink()} variant="gold" icon="whatsapp">Quero uma cotação em todo o mercado</Button>
           </div>
         </div>

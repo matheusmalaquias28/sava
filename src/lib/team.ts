@@ -6,8 +6,9 @@ import { getSolution, type CategoryId } from "./solutions";
  * de contato (home, páginas de solução, menu e /contato). Os sócios ficam só
  * na seção institucional (ver partners.ts).
  *
- * [A CONFIRMAR] com a Savá: divisão dos ramos entre Lucas Valentim, Borges e
- * Gabriel e o WhatsApp próprio de Benefícios (hoje usa a linha de Seguros).
+ * Ordem de exibição pedida pela Savá: Borges, Valentim, Gabriel.
+ * Cada um tem o seu WhatsApp (linhas em site.ts). Sem ramo definido, o contato
+ * padrão é o Lucas Valentim (Seguros).
  */
 export type Attendant = {
   slug: string;
@@ -26,7 +27,22 @@ export type Attendant = {
   focus?: string;
 };
 
+/** Responsável usado quando a página não tem um ramo definido. */
+const DEFAULT_ATTENDANT = "lucas-valentim";
+
 export const team: Attendant[] = [
+  {
+    slug: "lucas-borges",
+    name: "Lucas Borges",
+    firstName: "Borges",
+    branch: "Benefícios",
+    scope: "Vida em grupo, saúde e odonto e a proteção de sócios e executivos.",
+    categories: ["pessoas"],
+    service: "benefícios para a minha equipe",
+    line: "beneficios",
+    photo: "/images/socio-lucas-borges.webp",
+    focus: "50% 28%",
+  },
   {
     slug: "lucas-valentim",
     name: "Lucas Valentim",
@@ -37,18 +53,6 @@ export const team: Attendant[] = [
     service: "seguros para a minha empresa",
     line: "seguros",
     photo: "/images/consultor-seguros.webp",
-  },
-  {
-    slug: "lucas-borges",
-    name: "Lucas Borges",
-    firstName: "Borges",
-    branch: "Benefícios",
-    scope: "Vida em grupo, saúde e odonto e a proteção de sócios e executivos.",
-    categories: ["pessoas"],
-    service: "benefícios para a minha equipe",
-    line: "seguros",
-    photo: "/images/socio-lucas-borges.webp",
-    focus: "50% 28%",
   },
   {
     slug: "gabriel",
@@ -66,7 +70,7 @@ export const team: Attendant[] = [
 /** Responsável pelo ramo de uma solução (cai em Seguros quando não há slug). */
 export function attendantFor(slug?: string | null): Attendant {
   const category = slug ? getSolution(slug)?.category : undefined;
-  return team.find((a) => category && a.categories.includes(category)) ?? team[0];
+  return team.find((a) => category && a.categories.includes(category)) ?? team.find((a) => a.slug === DEFAULT_ATTENDANT)!;
 }
 
 /** WhatsApp direto do responsável, com mensagem do serviço de interesse. */

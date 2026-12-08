@@ -3,20 +3,22 @@ import { KnightSymbol } from "../KnightSymbol";
 
 type Slot = { logo?: { src: string; alt: string }; size: number };
 const L = (file: string, alt: string) => ({ src: `/images/seguradoras/${file}.webp`, alt });
+/** Selos menores (public/images/seguradoras/selos), para dar volume à órbita. */
+const S = (file: string, alt: string) => L(`selos/${file}`, alt);
 
-// Anel externo e interno: logos das maiores seguradoras + círculos cinzas
-// representando as demais (a Savá cota em todas)
+// Anel externo: 5 seguradoras maiores alternadas com 5 selos menores (10 logos).
+// Anel interno: só círculos cinzas, representando o restante do mercado (+40).
 const outer: Slot[] = [
-  { logo: L("porto", "Porto Seguro"), size: 48 },
-  { size: 14 },
-  { logo: L("bradesco-seguros", "Bradesco Seguros"), size: 48 },
-  { size: 20 },
-  { logo: L("tokio-marine", "Tokio Marine"), size: 48 },
-  { size: 12 },
-  { logo: L("allianz", "Allianz"), size: 48 },
-  { size: 18 },
-  { logo: L("mapfre", "Mapfre"), size: 48 },
-  { size: 14 },
+  { logo: L("porto", "Porto Seguro"), size: 44 },
+  { logo: S("zurich", "Zurich"), size: 28 },
+  { logo: L("bradesco-seguros", "Bradesco Seguros"), size: 44 },
+  { logo: S("sulamerica", "SulAmérica"), size: 28 },
+  { logo: L("tokio-marine", "Tokio Marine"), size: 44 },
+  { logo: S("hdi", "HDI Seguros"), size: 28 },
+  { logo: L("allianz", "Allianz"), size: 44 },
+  { logo: S("sompo", "Sompo"), size: 28 },
+  { logo: L("mapfre", "Mapfre"), size: 44 },
+  { logo: S("azul", "Azul Seguros"), size: 28 },
 ];
 const inner: Slot[] = [
   { size: 16 },
@@ -58,10 +60,10 @@ function Ring({ slots, r, dir }: { slots: Slot[]; r: number; dir: "cw" | "ccw" }
 export function InsurerOrbit() {
   return (
     <div className="relative mx-auto size-[260px] shrink-0">
-      <span className="absolute inset-[26px] rounded-full border border-dashed border-white/20" aria-hidden />
-      <span className="absolute inset-[66px] rounded-full border border-dashed border-white/20" aria-hidden />
-      <Ring slots={outer} r={104} dir="cw" />
-      <Ring slots={inner} r={64} dir="ccw" />
+      <span className="absolute inset-[22px] rounded-full border border-dashed border-white/20" aria-hidden />
+      <span className="absolute inset-[60px] rounded-full border border-dashed border-white/20" aria-hidden />
+      <Ring slots={outer} r={108} dir="cw" />
+      <Ring slots={inner} r={70} dir="ccw" />
       <span className="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-copper shadow-[0_0_0_8px_rgba(191,128,85,0.18)]">
         <KnightSymbol className="h-8 w-auto" knightFill="#fff" crownFill="#fff" />
       </span>

@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { solutions } from "@/lib/solutions";
-import { lineFor, whatsappLink } from "@/lib/site";
+import { whatsappLink } from "@/lib/site";
+import { attendantFor } from "@/lib/team";
 import { ArrowUpRight, Check } from "./Icons";
 
 /**
@@ -29,7 +30,7 @@ export function ContactForm({ defaultSolution = "" }: { defaultSolution?: string
     ]
       .filter(Boolean)
       .join("\n");
-    window.open(whatsappLink(msg, lineFor(sol?.slug)), "_blank", "noopener,noreferrer");
+    window.open(whatsappLink(msg, attendantFor(sol?.slug).line), "_blank", "noopener,noreferrer");
     setSent(true);
   };
 

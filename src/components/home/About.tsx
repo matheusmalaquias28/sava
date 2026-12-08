@@ -40,8 +40,8 @@ export function About() {
             <span>Os sócios da Savá</span>
             <span className="h-px flex-1 bg-ink/10" />
           </div>
-          {/* Celular: carrossel com deslize lateral; a partir de sm: grade de 3 */}
-          <ul className="-mx-5 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0">
+          {/* Celular: carrossel com deslize lateral; sm: grade de 2; lg: grade de 4 */}
+          <ul className="-mx-5 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 sm:overflow-visible sm:px-0 sm:pb-0">
             {partners.map((p, i) => (
               <li key={p.slug} data-reveal data-delay={0.05 + i * 0.08} className="w-[80%] shrink-0 snap-center sm:w-auto">
                 <PartnerCard partner={p} index={i} />

@@ -60,7 +60,7 @@ export function MethodPreview() {
         <div data-reveal className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
           <Button href="/metodo-sava">Conheça o Método Savá</Button>
           <Link href="/metodo-sava#seguradoras" className="text-sm text-ink/70 underline decoration-copper/50 underline-offset-4 hover:text-ink">
-            Mais de 20 seguradoras parceiras
+            Mais de 40 seguradoras parceiras
           </Link>
         </div>
       </div>
