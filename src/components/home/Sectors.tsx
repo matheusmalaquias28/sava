@@ -11,6 +11,7 @@ const sectors = [
     title: "Indústria e logística",
     text: "Patrimônio, estoques, máquinas e frota protegidos para que a operação não pare.",
     image: "/images/setor-industria.webp",
+    position: "object-top",
     links: [
       { label: "Seguro Empresarial", href: "/solucoes/seguro-empresarial" },
       { label: "Frota", href: "/solucoes/seguro-frota" },
@@ -63,7 +64,7 @@ export function Sectors() {
           </div>
         </div>
 
-        <div data-reveal className="relative mt-12 h-[560px] overflow-hidden rounded-2xl bg-navy-deep text-white md:h-[620px]">
+        <div data-reveal className="relative mt-12 h-[480px] overflow-hidden rounded-2xl bg-navy-deep text-white md:h-[500px]">
           {sectors.map((x, k) => (
             <Image
               key={x.image}
@@ -71,7 +72,7 @@ export function Sectors() {
               alt=""
               fill
               sizes="max(100vw, 1100px)"
-              className={`object-cover transition-opacity duration-700 ${k === i ? "opacity-100" : "opacity-0"}`}
+              className={`object-cover ${"position" in x ? x.position : ""} transition-opacity duration-700 ${k === i ? "opacity-100" : "opacity-0"}`}
             />
           ))}
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(13,23,51,0.85)_0%,rgba(13,23,51,0.4)_50%,rgba(13,23,51,0.1)_100%)]" />

@@ -1,6 +1,21 @@
 import Image from "next/image";
 import { insurers } from "@/lib/insurers";
 
+/**
+ * Tamanho de cada logo pela mesma área visual: logos largas ficam mais baixas e
+ * logos compactas mais altas, com limites para nenhuma dominar a grade.
+ */
+function logoBox(ratio: number) {
+  const AREA = 3400;
+  const MAX_W = 150;
+  const MAX_H = 46;
+  let h = Math.sqrt(AREA / ratio);
+  let w = h * ratio;
+  if (w > MAX_W) { w = MAX_W; h = w / ratio; }
+  if (h > MAX_H) { h = MAX_H; w = h * ratio; }
+  return { width: Math.round(w), height: Math.round(h) };
+}
+
 /** Grade das seguradoras parceiras, em versão branca para fundo escuro. */
 export function InsurerGrid() {
   return (
@@ -13,15 +28,13 @@ export function InsurerGrid() {
           className="group flex h-24 items-center justify-center bg-navy-deep px-4 text-center transition-colors duration-500 hover:bg-[#13204a] md:h-28"
         >
           {ins.logo ? (
-            <span className="relative block h-9 w-[120px]">
-              <Image
-                src={ins.logo}
-                alt={ins.name}
-                fill
-                sizes="120px"
-                className="object-contain opacity-75 [filter:brightness(0)_invert(1)] transition-opacity duration-500 group-hover:opacity-100"
-              />
-            </span>
+            <Image
+              src={ins.logo}
+              alt={ins.name}
+              {...logoBox(ins.ratio ?? 3)}
+              sizes="160px"
+              className="opacity-75 transition-opacity duration-500 group-hover:opacity-100"
+            />
           ) : (
             <span className="font-head text-[1.02rem] leading-tight tracking-[-0.01em] text-white/75 transition-colors duration-500 group-hover:text-white">
               {ins.name}

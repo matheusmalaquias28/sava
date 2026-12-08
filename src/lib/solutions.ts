@@ -30,6 +30,9 @@ export type Solution = {
   icon: IconName;
   image: string;
   imageAlt: string;
+  /** Foto de abertura da página da solução (diferente da foto do card). */
+  heroImage: string;
+  heroAlt: string;
   headline: string;
   lead: string;
   summary: string;
@@ -64,6 +67,8 @@ export const solutions: Solution[] = [
     icon: "building",
     image: "/images/empresarial.webp",
     imageAlt: "Centro industrial e logístico moderno ao entardecer no Espírito Santo",
+    heroImage: "/images/seguro-empresarial-abertura.webp",
+    heroAlt: "Gerente de planta observando o galpão industrial do alto de um mezanino",
     headline: "O patrimônio da sua empresa, blindado contra o imprevisto.",
     lead: "Estruturamos uma apólice sob medida para sede, estoques, máquinas e operação, com coberturas desenhadas a partir do risco real do seu negócio.",
     summary: "Proteção sob medida para prédios, estoques, máquinas e lucros cessantes.",
@@ -106,6 +111,8 @@ export const solutions: Solution[] = [
     icon: "truck",
     image: "/images/frota.webp",
     imageAlt: "Frota corporativa de caminhões e vans brancas alinhadas em pátio logístico",
+    heroImage: "/images/seguro-frota-abertura.webp",
+    heroAlt: "Gestor de frota conversando com mecânico ao lado de caminhão branco na oficina da empresa",
     headline: "Sua frota rodando. Seu custo sob controle.",
     lead: "Gestão completa do seguro de frotas leves e pesadas, com cotação em todas as seguradoras, inclusão e exclusão ágil de veículos e acompanhamento de sinistros.",
     summary: "Frotas leves e pesadas com gestão ágil, assistência 24h e sinistro acompanhado.",
@@ -146,6 +153,8 @@ export const solutions: Solution[] = [
     icon: "ship",
     image: "/images/transporte.webp",
     imageAlt: "Porto de contêineres em Vitória com navio sendo carregado ao pôr do sol",
+    heroImage: "/images/transporte-e-equipamentos-abertura.webp",
+    heroAlt: "Carreta transportando contêiner em rodovia próxima a um terminal portuário",
     headline: "Do porto ao cliente, sua mercadoria protegida em cada trecho.",
     lead: "Seguros de transporte nacional e internacional, responsabilidade do transportador e máquinas e equipamentos para operações que não podem parar.",
     summary: "Cargas nacionais e internacionais, RCTR-C e máquinas e equipamentos.",
@@ -186,6 +195,8 @@ export const solutions: Solution[] = [
     icon: "people",
     image: "/images/vida.webp",
     imageAlt: "Equipe de profissionais brasileiros sorrindo e colaborando em escritório",
+    heroImage: "/images/vida-em-grupo-abertura.webp",
+    heroAlt: "Pai abraçando a filha na entrada do escritório ao fim do expediente",
     headline: "Cuidar de quem faz a empresa acontecer também é estratégia.",
     lead: "Seguro de vida em grupo para colaboradores, cooperados e sócios, com atendimento a convenções coletivas e coberturas que geram valor real para o time.",
     summary: "Proteção para colaboradores e cooperados, com atendimento às convenções coletivas.",
@@ -226,6 +237,8 @@ export const solutions: Solution[] = [
     icon: "heart",
     image: "/images/saude.webp",
     imageAlt: "Médico atendendo colaboradora em clínica moderna",
+    heroImage: "/images/saude-e-odonto-abertura.webp",
+    heroAlt: "Dentista conversando com paciente em consultório odontológico claro",
     headline: "O benefício mais desejado, com o custo mais bem negociado.",
     lead: "Planos de saúde e odontológicos empresariais com estudo de rede, gestão de sinistralidade e negociação de reajustes para manter o benefício sustentável.",
     summary: "Planos empresariais com gestão de sinistralidade e negociação de reajustes.",
@@ -266,6 +279,8 @@ export const solutions: Solution[] = [
     icon: "crown",
     image: "/images/executivos.webp",
     imageAlt: "Empresário caminhando até sedã premium na garagem de casa moderna",
+    heroImage: "/images/socios-e-executivos-abertura.webp",
+    heroAlt: "Casal de empresários revisando documentos na varanda de casa com vista para a baía",
     headline: "O family office da sua empresa também cuida de você.",
     lead: "Carro do dono, residência, vida e patrimônio pessoal de sócios e executivos organizados em um atendimento concierge, com a mesma estratégia aplicada à empresa.",
     summary: "Carro do dono, residência, vida e patrimônio pessoal em atendimento concierge.",
@@ -306,6 +321,8 @@ export const solutions: Solution[] = [
     icon: "shield",
     image: "/images/cyber.webp",
     imageAlt: "Especialista em segurança digital monitorando telas em centro de operações",
+    heroImage: "/images/seguro-cyber-abertura.webp",
+    heroAlt: "Gestor de infraestrutura de TI caminhando entre racks de servidores em um data center",
     headline: "Quando o ataque acontece, a resposta precisa vir em minutos.",
     lead: "Proteção financeira e suporte técnico especializado contra ataques hackers, ransomware e vazamento de dados, em conformidade com a LGPD.",
     summary: "Ransomware, vazamento de dados e LGPD com resposta a incidentes 24h.",
@@ -346,6 +363,8 @@ export const solutions: Solution[] = [
     icon: "gavel",
     image: "/images/do.webp",
     imageAlt: "Reunião de conselho de administração liderada por executiva",
+    heroImage: "/images/d-o-e-e-o-abertura.webp",
+    heroAlt: "Conselheira de administração junto à janela de um escritório executivo",
     headline: "Liderança segura para decidir com coragem.",
     lead: "D&O protege o patrimônio pessoal de administradores. E&O ampara a empresa contra erros e omissões profissionais. Juntos, preservam decisões, contratos e reputação.",
     summary: "Patrimônio de administradores e erros profissionais protegidos.",
@@ -386,6 +405,8 @@ export const solutions: Solution[] = [
     icon: "scale",
     image: "/images/rc.webp",
     imageAlt: "Engenheira com capacete analisando projeto em canteiro de obras",
+    heroImage: "/images/responsabilidade-civil-abertura.webp",
+    heroAlt: "Técnico de manutenção trabalhando no saguão de um edifício comercial com área sinalizada",
     headline: "Danos a terceiros não podem virar um passivo da sua empresa.",
     lead: "Coberturas de responsabilidade civil geral, profissional, de obras e de produtos, para que um acidente ou falha não comprometa o caixa e a reputação do negócio.",
     summary: "RC geral, profissional, de obras e produtos para danos a terceiros.",
@@ -426,6 +447,8 @@ export const solutions: Solution[] = [
     icon: "contract",
     image: "/images/garantia.webp",
     imageAlt: "Executivos assinando contrato com caneta tinteiro em mesa de madeira",
+    heroImage: "/images/seguro-garantia-abertura.webp",
+    heroAlt: "Diretora financeira revisando contrato com obra de grande porte vista pela janela",
     headline: "Garanta contratos sem imobilizar o seu capital.",
     lead: "Seguro garantia para licitações, contratos privados, processos judiciais e obrigações aduaneiras, substituindo fianças bancárias e depósitos com custo menor.",
     summary: "Licitações, contratos e judicial sem comprometer limite bancário.",
@@ -466,6 +489,8 @@ export const solutions: Solution[] = [
     icon: "chart",
     image: "/images/consorcio.webp",
     imageAlt: "Torres residenciais e comerciais na orla de Vitória ao pôr do sol",
+    heroImage: "/images/consorcio-abertura.webp",
+    heroAlt: "Empresária segurando as chaves em um apartamento novo e iluminado",
     headline: "Cresça o patrimônio com estratégia, não com juros.",
     lead: "Estruturamos toda a sua alavancagem patrimonial com consórcio para que você cresça de forma consistente: renove a frota, construa uma carteira de imóveis e expanda a operação.",
     summary: "Imóveis, frota e veículos pesados com alavancagem planejada e sem juros.",

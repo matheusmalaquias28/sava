@@ -33,7 +33,7 @@ export function SolutionDetailView({ s, d }: { s: Solution; d: SolutionDetail })
     <>
       {/* HERO */}
       <section className="relative h-[88svh] min-h-[620px] overflow-hidden bg-navy-deep text-white">
-        <Image src={s.image} alt={s.imageAlt} fill priority sizes="max(100vw, 157vh, 1100px)" className="object-cover" />
+        <Image src={s.heroImage} alt={s.heroAlt} fill priority sizes="max(100vw, 157vh, 1100px)" className="object-cover" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(13,23,51,0.9)_0%,rgba(13,23,51,0.55)_50%,rgba(13,23,51,0.15)_100%)]" />
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-navy-deep to-transparent" />
         <div className="container-x relative z-10 flex h-full flex-col justify-end pb-12 md:pb-16">
