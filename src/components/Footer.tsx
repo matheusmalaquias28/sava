@@ -111,6 +111,29 @@ export function Footer() {
             <CookiePreferencesButton className="cursor-pointer text-left hover:text-white" />
           </div>
         </div>
+
+        {/* Assinatura da agência */}
+        <div className="flex justify-center border-t border-white/10 py-6 md:justify-end">
+          <a
+            href="https://www.energymidia.com.br"
+            target="_blank"
+            rel="noopener"
+            aria-label="Desenvolvido com energia pela Energy (abre em nova aba)"
+            className="group inline-flex items-center gap-2 text-xs text-white/45 transition-colors hover:text-white"
+          >
+            <span>
+              Desenvolvido com <span aria-hidden>⚡</span>pela
+            </span>
+            <Image
+              src="/images/energy-logo.svg"
+              alt="Energy"
+              width={51}
+              height={19}
+              unoptimized
+              className="h-[19px] w-auto opacity-70 transition-opacity group-hover:opacity-100"
+            />
+          </a>
+        </div>
       </div>
     </footer>
   );
