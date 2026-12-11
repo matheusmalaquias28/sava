@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { gotham, montserrat, revans } from "./fonts";
-import { site } from "@/lib/site";
+import { hubspotForm, site } from "@/lib/site";
 import { siteJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { Header } from "@/components/Header";
@@ -10,6 +11,8 @@ import { Preloader } from "@/components/Preloader";
 import { Motion } from "@/components/Motion";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { CookieConsent } from "@/components/CookieConsent";
+import { ContactSection } from "@/components/ContactSection";
+import { GlobalContact } from "@/components/GlobalContact";
 import { consentBootScript } from "@/lib/consent";
 
 export const metadata: Metadata = {
@@ -67,10 +70,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Preloader />
         <Motion />
         <Header />
-        <main>{children}</main>
+        <main>
+          {children}
+          <GlobalContact>
+            <ContactSection />
+          </GlobalContact>
+        </main>
         <Footer />
         <WhatsAppFloat />
         <CookieConsent />
+        <Script src={hubspotForm.scriptSrc} strategy="afterInteractive" />
       </body>
     </html>
   );

@@ -29,6 +29,14 @@ export const site = {
   },
 };
 
+/** Formulário de contato do HubSpot (IDs tirados do link de compartilhamento enviado pelo cliente). */
+export const hubspotForm = {
+  portalId: "51182125",
+  formId: "88687ed8-4c49-447e-95df-8fa2dbb6c707",
+  region: "na1",
+  scriptSrc: "https://js.hsforms.net/forms/embed/51182125.js",
+};
+
 /** Cada linha de atendimento tem o seu WhatsApp. */
 export const lines = {
   seguros: { label: "Seguros", service: "seguros para a minha empresa", whatsapp: "5527999168796", display: "(27) 99916-8796", tel: "tel:+5527999168796" },

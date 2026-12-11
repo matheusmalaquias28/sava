@@ -1,7 +1,7 @@
-import { fullAddress, site } from "@/lib/site";
+import { fullAddress, site, whatsappLink } from "@/lib/site";
 import { getSolution } from "@/lib/solutions";
 import { attendantFor, attendantPhone, attendantWhatsapp } from "@/lib/team";
-import { ContactForm } from "./ContactForm";
+import { HubSpotForm } from "./HubSpotForm";
 import { Label } from "./Button";
 import { Mail, Phone, Pin, WhatsApp } from "./Icons";
 import { AttendantPhoto } from "./solution/ConsultantAvatar";
@@ -20,9 +20,9 @@ export function ContactSection({
   // Em páginas de solução, o contato é o do responsável pelo ramo
   const a = defaultSolution ? attendantFor(defaultSolution) : null;
   const phone = a ? attendantPhone(a) : { display: site.phoneDisplay, tel: site.phoneHref };
-  const wa = a ? attendantWhatsapp(a, getSolution(defaultSolution!)?.title) : null;
+  const wa = a ? attendantWhatsapp(a, getSolution(defaultSolution!)?.title) : whatsappLink();
   const items = [
-    ...(a && wa ? [{ icon: WhatsApp, label: `WhatsApp de ${a.name}`, value: phone.display, href: wa }] : []),
+    { icon: WhatsApp, label: a ? `WhatsApp de ${a.name}` : "WhatsApp", value: phone.display, href: wa },
     { icon: Phone, label: "Telefone", value: phone.display, href: phone.tel },
     { icon: Mail, label: "E-mail", value: site.email, href: `mailto:${site.email}` },
     { icon: Pin, label: "Escritório", value: fullAddress, href: site.mapsUrl },
@@ -71,8 +71,22 @@ export function ContactSection({
             <h3 className="text-xl">Solicite um contato</h3>
             <p className="mt-1.5 text-sm text-muted">Respondemos em horário comercial.</p>
             <div className="mt-7">
-              <ContactForm defaultSolution={defaultSolution} />
+              <HubSpotForm />
             </div>
+            <a
+              href={wa}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-6 flex items-center gap-3 border-t border-stone pt-5 text-sm text-muted"
+            >
+              <WhatsApp className="size-[18px] shrink-0 text-copper" />
+              <span>
+                Prefere o WhatsApp?{" "}
+                <span className="font-medium text-navy underline underline-offset-2 transition-colors group-hover:text-copper-dark">
+                  {a ? `Fale direto com ${a.firstName}` : "Fale com um especialista"}
+                </span>
+              </span>
+            </a>
           </div>
         </div>
       </div>
